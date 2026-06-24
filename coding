@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trainer Session Attendance Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .present {
+            color: green;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Trainer Session Attendance Dashboard</h1>
+
+    <input type="text" id="name" placeholder="Trainee Name">
+    <select id="status">
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select>
+
+    <button onclick="addAttendance()">Add</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Trainee Name</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="attendanceTable"></tbody>
+    </table>
+</div>
+
+<script>
+let count = 0;
+
+function addAttendance() {
+    let name = document.getElementById("name").value;
+    let status = document.getElementById("status").value;
+
+    if(name === "") {
+        alert("Enter trainee name");
+        return;
+    }
+
+    count++;
+
+    let table = document.getElementById("attendanceTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = count;
+    row.insertCell(1).innerHTML = name;
+
+    let statusCell = row.insertCell(2);
+    statusCell.innerHTML = status;
+
+    if(status === "Present")
+        statusCell.className = "present";
+    else
+        statusCell.className = "absent";
+
+    document.getElementById("name").value = "";
+}
+</script>
+
+</body>
+</html>
